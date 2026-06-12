@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Молодежный ресурсный центр</title>
+    <style>
+        /* --- Базовые стили и обнуление --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1e3a8a;       /* Тёмно-синий */
+            --secondary: #0ea5e9;     /* Светло-голубой */
+            --accent: #f97316;        /* Яркий оранжевый */
+            --accent-hover: #ea580c;  /* Тёмно-оранжевый */
+            --dark: #0f172a;          /* Тёмный фон для текста */
+            --light: #f8fafc;         /* Светлый фон */
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(234, 88, 12, 0.6);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            position: relative;
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Шапка (Header) --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: normal;
+        }
+
+        .header-contacts {
+            display: flex;
+            gap: 25px;
+            font-size: 0.9rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        .contact-item span:first-child {
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+
+        .contact-item a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            color: var(--secondary);
+        }
+
+        /* --- Басты баннер (Hero) --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.95), rgba(14, 165, 233, 0.85)), 
+                        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--light);
+            transform: skewY(-2deg);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        /* --- О нас (Біз туралы) --- */
+        .about {
+            background-color: var(--light);
+        }
+
+        .about-wrapper {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about p {
+            font-size: 1.15rem;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-item {
+            padding: 20px;
+            background: var(--light);
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* --- Направления работы (Жұмыс бағыттары) --- */
+        .directions {
+            background-color: var(--white);
+        }
+
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .direction-card {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .direction-card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border-top-color: var(--accent);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .direction-card h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .direction-card p {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        /* --- Анонсы мероприятий (Іс-шаралар анонсы) --- */
+        .events {
+            background-color: var(--light);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-stub-img {
+            height: 200px;
+            background: linear-gradient(45deg, #38bdf8, #0369a1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.2);
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        .event-card:nth-child(2) .event-stub-img {
+            background: linear-gradient(45deg, #fb923c, #c2410c);
+        }
+
+        .event-card:nth-child(3) .event-stub-img {
+            background: linear-gradient(45deg, #818cf8, #4338ca);
+        }
+
+        .event-date {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: var(--white);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .event-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .event-content h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .event-content p {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .event-more {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .event-more:hover {
+            color: var(--accent);
+        }
+
+        /* --- Контакты и соцсети (Байланыс және әлеуметтік желілер) --- */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-info h3, .footer-contacts h3, .footer-socials h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .footer-info p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .footer-contacts ul li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #94a3b8;
+        }
+
+        .footer-contacts ul li strong {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .social-btn.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .social-btn.telegram:hover {
+            background: #0088cc;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* --- Адаптивность (Responsive Design) --- */
+        @media (max-width: 1024px) {
+            .directions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .header-contacts {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            .contact-item {
+                text-align: center;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .directions-grid, .events-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <div class="logo-block">
+                <div class="logo-icon">МРЦ</div>
+                <div class="logo-text">
+                    <h1>МРЦ</h1>
+                    <span>Молодежный ресурсный центр</span>
+                </div>
+            </div>
+            <div class="header-contacts">
+                <div class="contact-item">
+                    <span>Телефон для справок</span>
+                    <a href="tel:+77132112233">+7 (7132) 11-22-33</a>
+                </div>
+                <div class="contact-item">
+                    <span>г. Актобе, пр. Абилкайыр хана, 48</span>
+                    <a href="#contacts">Найти на карте</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Твое время. Твои возможности. Твой центр!</h2>
+            <p>Мы помогаем молодым людям раскрыть свой потенциал, найти призвание, реализовать крутые социальные проекты и построить успешное будущее.</p>
+            <button class="btn" onclick="alert('Спасибо за ваш интерес! Мы свяжемся с вами для включения в команду волонтеров.')">Стать волонтером</button>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">О нашем центре</h2>
+            <div class="about-wrapper">
+                <p>Молодежный ресурсный центр — это уникальное пространство и экосистема для всестороннего развития нового поколения. Мы выступаем драйвером изменений, помогая каждому молодому человеку найти поддержку для своих идей и успешно интегрироваться в современное общество.</p>
+                <div class="about-features">
+                    <div class="feature-item">🚀 Поддержка инициатив</div>
+                    <div class="feature-item">💼 Трудоустройство</div>
+                    <div class="feature-item">🎮 Полезный досуг</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="directions">
+        <div class="container">
+            <h2 class="section-title">Направления работы</h2>
+            <div class="directions-grid">
+                
+                <div class="direction-card">
+                    <div>
+                        <div class="card-icon">🤝</div>
+                        <h3>Волонтерство</h3>
+                        <p>Участие в масштабных социальных, экологических и благотворительных акциях. Помогай другим и меняй мир к лучшему!</p>
+                    </div>
+                </div>
+
+                <div class="direction-card">
+                    <div>
+                        <div class="card-icon">🎯</div>
+                        <h3>Профориентация и гранты</h3>
+                        <p>Помощь в выборе карьеры, составлении резюме и консультации по подаче заявок на молодежные образовательные гранты.</p>
+                    </div>
+                </div>
+
+                <div class="direction-card">
+                    <div>
+                        <div class="card-icon">⚖️</div>
+                        <h3>Психологическая и правовая помощь</h3>
+                        <p>Бесплатные анонимные консультации юристов и квалифицированных психологов для решения любых сложных жизненных ситуаций.</p>
+                    </div>
+                </div>
+
+                <div class="direction-card">
+                    <div>
+                        <div class="card-icon">🎭</div>
+                        <h3>Культурно-массовые мероприятия</h3>
+                        <p>Организация творческих фестивалей, дебатов, спортивных турниров и вечеров настольных игр в нашем коворкинге.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="events">
+        <div class="container">
+            <h2 class="section-title">Анонсы мероприятий</h2>
+            <div class="events-grid">
+
+                <div class="event-card">
+                    <div class="event-stub-img">
+                        ФОРУМ
+                        <div class="event-date">24 Июня</div>
+                    </div>
+                    <div class="event-content">
+                        <h3>Молодежный форум лидеров "Жас Толкын"</h3>
+                        <p>Главная диалоговая площадка города. Обсуждение стартапов, нетворкинг и мастер-классы от топовых спикеров страны.</p>
+                        <a href="#" class="event-more" onclick="alert('Регистрация откроется в ближайшее время!')">Подробнее →</a>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-stub-img">
+                        АКЦИЯ
+                        <div class="event-date">02 Июля</div>
+                    </div>
+                    <div class="event-content">
+                        <h3>Эко-челлендж "Чистый Город"</h3>
+                        <p>Большой плоггинг-забег и уборка парковых зон. Делаем наш общий дом чище и выигрываем крутые призы!</p>
+                        <a href="#" class="event-more" onclick="alert('Регистрация откроется в ближайшее время!')">Подробнее →</a>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-stub-img">
+                        КОВОРКИНГ
+                        <div class="event-date">Каждую среду</div>
+                    </div>
+                    <div class="event-content">
+                        <h3>Вечер настолок и дебатный клуб</h3>
+                        <p>Каждую среду ждем тебя в нашем бесплатном коворкинг-центре. Прокачивай ораторское мастерство и отдыхай с друзьями.</p>
+                        <a href="#" class="event-more" onclick="alert('Регистрация откроется в ближайшее время!')">Подробнее →</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="container footer-grid">
+            
+            <div class="footer-info">
+                <h3>О Центре</h3>
+                <p>Мы — открытое пространство для всех молодых людей в возрасте от 14 до 35 лет. Приходи со своей идеей, и мы поможем воплотить ее в жизнь!</p>
+            </div>
+
+            <div class="footer-contacts">
+                <h3>Контакты</h3>
+                <ul>
+                    <li><strong>Адрес:</strong> г. Актобе, пр. Абилкайыр хана, 48</li>
+                    <li><strong>Телефон:</strong> +7 (7132) 11-22-33</li>
+                    <li><strong>Email:</strong> info@mrc-aktobe.kz</li>
+                    <li><strong>Часы работы:</strong> Пн-Пт, 09:00 - 18:30</li>
+                </ul>
+            </div>
+
+            <div class="footer-socials">
+                <h3>Мы в соцсетях</h3>
+                <p style="margin-bottom: 15px; font-size: 0.95rem; color: #94a3b8;">Подписывайся, чтобы не пропустить важные события и гранты!</p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram" title="Instagram">Inst</a>
+                    <a href="https://t.me" target="_blank" class="social-btn telegram" title="Telegram">Tg</a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Молодежный ресурсный центр. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
